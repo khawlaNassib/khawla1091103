@@ -1,12 +1,7 @@
-
 #!/bin/bash
 set -e
 
-# If script is not running as root, use sudo
-SUDO=""
-if [ "$(id -u)" -ne 0 ]; then
-  SUDO="sudo"
-fi
+dnf install -y httpd || true
+systemctl enable --now httpd
+systemctl restart httpd
 
-$SUDO systemctl restart httpd
-$SUDO systemctl enable --now httpd
