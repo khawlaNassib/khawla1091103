@@ -10,7 +10,8 @@ hooks:
     - location: scripts/clean.sh
       timeout: 300
       runas: root
+hooks:
   AfterInstall:
-    - location: scripts/restart_apache.sh
+    - location: scripts/restart_server.sh
       timeout: 300
       runas: root
